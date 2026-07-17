@@ -1,0 +1,13 @@
+counter <- 0
+t0 <- proc.time()["elapsed"]
+
+for (a in 1:1000) {
+  for (b in 1:1000) {
+    for (c in 1:1000) {
+      counter <- counter + 1
+    }
+  }
+}
+
+t1 <- proc.time()["elapsed"]
+cat(sprintf("[01] Triple For: %.2f ms\n", (t1 - t0) * 1000))

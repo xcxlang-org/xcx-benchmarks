@@ -1,0 +1,21 @@
+--- 03: While Up
+i: counter = 0;
+i: a = 0;
+i: t0 = perf.us();
+
+while (a < 1000) do;
+    i: b = 0;
+    while (b < 1000) do;
+        i: c = 0;
+        while (c < 1000) do;
+            counter = counter + 1;
+            c = c + 1;
+        end;
+        b = b + 1;
+    end;
+    a = a + 1;
+end;
+
+i: t1 = perf.us();
+f: ms = f(t1 - t0) / 1000.0;
+>! "[03] While Up: " + s(ms) + " ms";

@@ -1,0 +1,44 @@
+# Benchmark Scripts and Runners
+run_*.py
+runner*.py
+quick_runner.py
+benchmark*.py
+linux_runner.py
+
+# Main Suite XCX exclusions (ignore all version folders, keep only main.xcx)
+/Benchmarks/Main_Suite/xcx/*
+!/Benchmarks/Main_Suite/xcx/main.xcx
+
+# Ignore old folder
+old/
+
+# Build artifacts (C#, Erlang, C/C++, Rust, Zig, Java, etc.)
+*.exe
+*.beam
+*.o
+*.out
+*.dll
+*.pdb
+*.class
+*.runtimeconfig.json
+bin/
+obj/
+target/
+
+# Rust Specific
+Cargo.lock
+.cargo-lock
+CACHEDIR.TAG
+*.rlib
+*.rmeta
+*.d
+.rustc_info.json
+
+# Erlang
+erl_crash.dump
+
+# Benchmark Result Logs
+*results*.txt
+results*.txt
+
+/ignore/*

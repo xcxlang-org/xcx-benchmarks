@@ -1,0 +1,14 @@
+--- 06: For Set
+set:N: pool {1,,10};
+i: counter = 0;
+i: t0 = perf.us();
+
+for x in 1 to 100000 do;
+    for el in pool do;
+        counter = counter + el;
+    end;
+end;
+
+i: t1 = perf.us();
+f: ms = f(t1 - t0) / 1000.0;
+>! "[06] For Set: " + s(ms) + " ms";
