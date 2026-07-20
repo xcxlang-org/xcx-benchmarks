@@ -1,9 +1,5 @@
 # XCX Benchmarks
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/xcxlang-org/xcx-branding/main/mascot/lion-benchmarking/lion-benchmarking.webp" width="400" alt="XCX Mascot Lion Benchmarking">
-</p>
-
 This project contains the official performance test suite used to measure and compare the performance of the XCX language against other popular runtime environments from the AOT, JIT, and interpreter categories.
 
 The main goal of the repository is to provide a transparent testing environment in which all implementations are subject to identical measurements.
