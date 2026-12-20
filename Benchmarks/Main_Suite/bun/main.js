@@ -13,13 +13,15 @@ console.log(`fib(30): ${(t1 - t0).toFixed(2)} ms (result=${resFib})`);
 
 // --- 2. LCG(100M) ---
 let state = 1;
+let sink = 0;
 let iters = 100000000;
 let t2 = performance.now();
 for (let i = 0; i < iters; i++) {
     state = ((Math.imul(state, 1103515245) >>> 0) + 12345) % 2147483648;
+    sink = (sink + state) % 2147483648;
 }
 let t3 = performance.now();
-console.log(`lcg(100m): ${(t3 - t2).toFixed(2)} ms (result=${state})`);
+console.log(`lcg(100m): ${(t3 - t2).toFixed(2)} ms (result=${state}, sink=${sink})`);
 
 // --- 3. SIEVE(10M) ---
 const limit = 10000000;

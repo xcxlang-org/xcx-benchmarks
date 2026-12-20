@@ -25,6 +25,6 @@ pub fn main() !void {
 
     const t1 = std.Io.Timestamp.now(my_io, .awake);
     const ms = @as(f64, @floatFromInt(t0.durationTo(t1).nanoseconds)) / 1000000.0;
-    try writer.interface.print("[10] Str Concat 100k: {d:.2} ms\n", .{ms});
+    try writer.interface.print("[10] Str Concat 100k: {d:.2} ms (len={d})\n", .{ ms, len });
     allocator.free(s);
 }

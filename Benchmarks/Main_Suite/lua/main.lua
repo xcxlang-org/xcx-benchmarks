@@ -13,13 +13,15 @@ print(string.format("fib(30): %.2f ms (result=%d)", (t1 - t0) * 1000, res_fib))
 
 -- --- 2. LCG(100M) ---
 local state = 1
+local sink = 0
 local iters = 100000000
 local t2 = os_clock()
 for i = 1, iters do
     state = (state * 1103515245 + 12345) % 2147483648
+    sink = (sink + state) % 2147483648
 end
 local t3 = os_clock()
-print(string.format("lcg(100m): %.2f ms (result=%d)", (t3 - t2) * 1000, state))
+print(string.format("lcg(100m): %.2f ms (result=%d, sink=%d)", (t3 - t2) * 1000, state, sink))
 
 -- --- 3. SIEVE(10M) ---
 local limit = 10000000

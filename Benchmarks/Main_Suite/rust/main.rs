@@ -14,13 +14,15 @@ fn main() {
 
     // --- 2. LCG(100M) ---
     let mut state: i64 = 1;
+    let mut sink: i64 = 0;
     let iters = 100_000_000;
     let t0 = Instant::now();
     for _ in 0..iters {
         state = (state * 1103515245 + 12345) % 2147483648;
+        sink = (sink + state) % 2147483648;
     }
     let time_lcg = t0.elapsed().as_secs_f64() * 1000.0;
-    println!("lcg(100m): {:.2} ms (result={})", time_lcg, state);
+    println!("lcg(100m): {:.2} ms (result={}, sink={})", time_lcg, state, sink);
 
     // --- 3. SIEVE(10M) ---
     let limit = 10_000_000;

@@ -1,13 +1,18 @@
 #include <iostream>
 #include <chrono>
+#include "../loop_barrier.h"
 int main() {
-    volatile long counter = 0; int a = 1000;
+    long counter = 0; int a = 1000;
     auto t0 = std::chrono::high_resolution_clock::now();
     while (a > 0) {
         int b = 1000;
         while (b > 0) {
             int c = 1000;
-            while (c > 0) { counter++; c--; }
+            while (c > 0) {
+                counter++;
+                BENCH_KEEP_INT(counter);
+                c--;
+            }
             b--;
         }
         a--;

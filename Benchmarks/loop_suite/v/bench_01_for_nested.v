@@ -5,9 +5,9 @@ fn main() {
     mut counter := 0
     t0 := time.now()
     lim := os.args.len / 100
-    for _ in 1 .. 1000 {
-        for _ in 1 .. 1000 {
-            for _ in 1 .. 1000 {
+    for _ in 1 .. 1001 {
+        for _ in 1 .. 1001 {
+            for _ in 1 .. 1001 {
                 counter += 1 + (counter & lim)
             }
         }

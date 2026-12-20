@@ -1,31 +1,23 @@
-# Benchmark Scripts and Runners
-run_*.py
-runner*.py
-quick_runner.py
-benchmark*.py
-linux_runner.py
+# Runners and benchmark scripts are PART OF THE REPO (transparency).
+# Only generated/compiled output is ignored below.
 
-# Main Suite XCX exclusions (ignore all version folders, keep only main.xcx)
-/Benchmarks/Main_Suite/xcx/*
-!/Benchmarks/Main_Suite/xcx/main.xcx
-
-# Ignore old folder
-old/
-
-# Build artifacts (C#, Erlang, C/C++, Rust, Zig, Java, etc.)
+# Compiled artifacts (C, C++, Rust, Zig, Go, Nim, V, Crystal, C#, Java, Erlang)
 *.exe
+*.pdb
+*.dll
+*.class
 *.beam
 *.o
 *.out
-*.dll
-*.pdb
-*.class
+*.obj
 *.runtimeconfig.json
 bin/
 obj/
+build/
 target/
+nimcache/
 
-# Rust Specific
+# Rust-specific
 Cargo.lock
 .cargo-lock
 CACHEDIR.TAG
@@ -37,8 +29,15 @@ CACHEDIR.TAG
 # Erlang
 erl_crash.dump
 
-# Benchmark Result Logs
+# Benchmark logs and temporary results
 *results*.txt
-results*.txt
 
-/ignore/*
+# Python bytecode
+__pycache__/
+
+# Runner runtime state
+.bench_lock
+
+# Runner reports and isolated builds
+/results/
+.bench_build/

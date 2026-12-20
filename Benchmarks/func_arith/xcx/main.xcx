@@ -1,0 +1,59 @@
+--- 1. CROSS_FUNC 1M ---
+func add(i: a, i: b -> i) {
+    return (a + b) % 4294967296;
+}
+
+func mul(i: x, i: y -> i) {
+    return (add(x, y) * 2) % 4294967296;
+}
+
+i: n = 1000000;
+i: acc = 0;
+
+i: t1 = perf.us();
+for i in 1 to n do
+    acc = (mul(acc, 1)) % 4294967296;
+end
+i: t2 = perf.us();
+f: cross_ms = f(t2 - t1) / 1000.0;
+i: print_acc = 0;
+if (acc >= 2147483648) then
+    print_acc = acc - 4294967296;
+else
+    print_acc = acc;
+end
+>! "cross_func 1M: " + s(cross_ms) + " ms (acc=" + s(print_acc) + ")";
+
+
+--- 2. INLINE_ARITH 1M ---
+i: acc2 = 0;
+
+i: t3 = perf.us();
+for i in 1 to n do
+    acc2 = ((acc2 + 1) * 2) % 4294967296;
+end
+i: t4 = perf.us();
+f: inline_ms = f(t4 - t3) / 1000.0;
+i: print_acc2 = 0;
+if (acc2 >= 2147483648) then
+    print_acc2 = acc2 - 4294967296;
+else
+    print_acc2 = acc2;
+end
+>! "inline_arith 1M: " + s(inline_ms) + " ms (acc2=" + s(print_acc2) + ")";
+
+
+--- 3. ARRAY ALLOC & TRAVERSE 1M ---
+i: t5 = perf.us();
+array:i: arr;
+for i in 0 to (n - 1) do
+    arr.push(i);
+    arr.push(i * 2);
+end
+i: total = 0;
+for i in 0 to (n - 1) do
+    total = total + arr.get(i * 2) + arr.get((i * 2) + 1);
+end
+i: t6 = perf.us();
+f: alloc_ms = f(t6 - t5) / 1000.0;
+>! "array_alloc_1m: " + s(alloc_ms) + " ms (sum=" + s(total) + ")";

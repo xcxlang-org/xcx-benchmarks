@@ -2,11 +2,11 @@
 f: acc = 0.0;
 i: t0 = perf.us();
 
-for a in 1 to 1000 do;
-    for b in 1 to 1000 do;
+for a in 1 to 1000 do
+    for b in 1 to 1000 do
         acc = acc + (f(a * b) / 1000.0);
-    end;
-end;
+    end
+end
 
 i: t1 = perf.us();
 f: ms = f(t1 - t0) / 1000.0;

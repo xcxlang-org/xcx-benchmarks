@@ -1,14 +1,19 @@
 #include <stdio.h>
 #include <time.h>
+#include "../loop_barrier.h"
 int main() {
-    volatile long counter = 0; int a = 0;
+    long counter = 0; int a = 0;
     struct timespec t0, t1;
     clock_gettime(CLOCK_MONOTONIC, &t0);
     while (a < 1000) {
         int b = 0;
         while (b < 1000) {
             int c = 0;
-            while (c < 1000) { counter++; c++; }
+            while (c < 1000) {
+                counter++;
+                BENCH_KEEP_INT(counter);
+                c++;
+            }
             b++;
         }
         a++;

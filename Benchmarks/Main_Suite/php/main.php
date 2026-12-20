@@ -13,17 +13,21 @@ printf("fib(30): %.2f ms (result=%d)\n", ($t1 - $t0) / 1_000_000, $res_fib);
 
 // --- 2. LCG(100M) ---
  $state = 1;
+ $sink = 0;
  $iters = 100_000_000;
  $t2 = hrtime(true);
 for ($i = 0; $i < $iters; $i++) {
     $state = ($state * 1103515245 + 12345) % 2147483648;
+    $sink = ($sink + $state) % 2147483648;
 }
  $t3 = hrtime(true);
-printf("lcg(100m): %.2f ms (result=%d)\n", ($t3 - $t2) / 1_000_000, $state);
+printf("lcg(100m): %.2f ms (result=%d, sink=%d)\n", ($t3 - $t2) / 1_000_000, $state, $sink);
 
 // --- 3. SIEVE(10M) ---
  $limit = 10_000_000;
  $sieve = array_fill(0, $limit + 1, true);
+ $sieve[0] = false;
+ $sieve[1] = false;
  $t4 = hrtime(true);
 for ($i = 2; $i * $i <= $limit; $i++) {
     if ($sieve[$i]) {
@@ -32,8 +36,12 @@ for ($i = 2; $i * $i <= $limit; $i++) {
         }
     }
 }
- $prime_count = array_filter($sieve); 
- $prime_count = count($prime_count);
+ $prime_count = 0;
+for ($i = 2; $i <= $limit; $i++) {
+    if ($sieve[$i]) {
+        $prime_count++;
+    }
+}
  $t5 = hrtime(true);
 printf("sieve: %.2f ms (primes=%d)\n", ($t5 - $t4) / 1_000_000, $prime_count);
 

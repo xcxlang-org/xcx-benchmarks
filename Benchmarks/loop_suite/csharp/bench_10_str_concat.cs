@@ -9,6 +9,6 @@ class Program {
             s += "a";
         }
         sw.Stop();
-        Console.WriteLine($"[10] Str Concat 100k: {sw.Elapsed.TotalMilliseconds:F2} ms");
+        Console.WriteLine($"[10] Str Concat 100k: {sw.Elapsed.TotalMilliseconds:F2} ms (len={s.Length})");
     }
 }

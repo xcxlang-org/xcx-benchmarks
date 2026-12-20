@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <time.h>
 #include <math.h>
@@ -18,15 +19,17 @@ int main() {
     printf("fib(30): %.2f ms (result=%d)\n", time_fib, res_fib);
 
     // --- 2. LCG(100M) ---
-    long state = 1L;
+    int64_t state = 1;
+    int64_t sink = 0;
     int iters = 100000000;
     clock_gettime(CLOCK_MONOTONIC, &t0);
     for (int i = 0; i < iters; i++) {
-        state = (state * 1103515245L + 12345L) % 2147483648L;
+        state = (state * 1103515245LL + 12345LL) % 2147483648LL;
+        sink = (sink + state) % 2147483648LL;
     }
     clock_gettime(CLOCK_MONOTONIC, &t1);
     double time_lcg = (t1.tv_sec - t0.tv_sec) * 1000.0 + (t1.tv_nsec - t0.tv_nsec) / 1000000.0;
-    printf("lcg(100m): %.2f ms (result=%ld)\n", time_lcg, state);
+    printf("lcg(100m): %.2f ms (result=%lld, sink=%lld)\n", time_lcg, state, sink);
 
     // --- 3. SIEVE(10M) ---
     int limit = 10000000;

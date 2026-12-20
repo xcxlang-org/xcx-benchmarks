@@ -1,5 +1,6 @@
 import times
 import std/strformat
+import std/json
 
 proc fib(n: int): int =
   if n <= 1: return n
@@ -14,12 +15,14 @@ when isMainModule:
 
   # --- 2. LCG(100M) ---
   var state: int64 = 1
+  var sink: int64 = 0
   let iters = 100_000_000
   let t2 = cpuTime()
   for _ in 0..<iters:
     state = (state * 1103515245 + 12345) mod 2147483648
+    sink = (sink + state) mod 2147483648
   let t3 = cpuTime()
-  echo fmt"lcg(100m): {(t3 - t2) * 1000:.2f} ms (result={state})"
+  echo fmt"lcg(100m): {(t3 - t2) * 1000:.2f} ms (result={state}, sink={sink})"
 
   # --- 3. SIEVE(10M) ---
   let limit = 10_000_000
@@ -43,5 +46,14 @@ when isMainModule:
   let t5 = cpuTime()
   echo fmt"sieve: {(t5 - t4) * 1000:.2f} ms (primes={primeCount})"
 
-  # --- 4. JSON (NO STDLIB) ---
-  echo "json: N/A (Stdlib Penalty Applied)"
+  # --- 4. JSON (STDLIB) ---
+  var users = newJArray()
+  for i in 0..<1000:
+    users.add(%*{"id": i, "name": "User_" & $i, "active": true, "tags": ["a", "b"]})
+  let payload = $users
+
+  let t6 = cpuTime()
+  let data = parseJson(payload)
+  let extracted = data[499]["name"].getStr()
+  let t7 = cpuTime()
+  echo fmt"json: {(t7 - t6) * 1000:.2f} ms (extracted={extracted})"

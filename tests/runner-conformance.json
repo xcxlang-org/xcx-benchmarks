@@ -1,0 +1,18 @@
+{
+  "parsing": [
+    {"suite":"main","language":"node","bench":"main","stdout":"fib(30): 1.25 ms\nlcg(100m): 20 ms\nsieve: 3,5 ms\njson: 4e-2 ms\n","expected":{"fib":1.25,"lcg":20,"sieve":3.5,"json":0.04}},
+    {"suite":"main","language":"c","bench":"main","stdout":"fib(30): 1 ms\nlcg(100m): 2 ms\nsieve: 3 ms\njson: N/A\n","expected":{"fib":1,"lcg":2,"sieve":3,"json":"N/A"}},
+    {"suite":"main","language":"node","bench":"main","stdout":"fib(30): 1 ms\nlcg(100m): 2 ms\nsieve: 3 ms\njson: N/A\n","invalid":true},
+    {"suite":"func_arith","language":"node","bench":"main","stdout":"cross_func 1M: 10 ms\ninline_arith 1M: 12.5 ms\narray_alloc_1m: 1e2 ms\n","expected":{"cross_func":10,"inline_arith":12.5,"array_alloc":100}},
+    {"suite":"func_arith","language":"node","bench":"main","stdout":"cross_func 1M: 10 ms\n","invalid":true},
+    {"suite":"loop","language":"c","bench":"bench_01_for_nested","stdout":"[01] Triple For: 0.00003 ms (c=1000000000)\n","expected":{"bench_01_for_nested":0.00003}},
+    {"suite":"loop","language":"c","bench":"bench_09_for_arith","stdout":"[09] Float Arith: NaN ms\n","invalid":true},
+    {"suite":"loop","language":"c","bench":"bench_09_for_arith","stdout":"[09] Float Arith: -1 ms\n","invalid":true}
+  ],
+  "statistics": [
+    {"values":[10,20],"mean":15,"median":15,"stdev":7.0710678118654755},
+    {"values":[1,2,100],"mean":34.333333333333336,"median":2,"stdev":56.87119950672161},
+    {"values":[7],"mean":7,"median":7,"stdev":null},
+    {"values":[0,0],"mean":0,"median":0,"stdev":0}
+  ]
+}

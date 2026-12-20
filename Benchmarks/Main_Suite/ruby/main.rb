@@ -13,13 +13,15 @@ puts "fib(30): #{((t1 - t0) * 1000).round(2)} ms (result=#{res_fib})"
 
 # --- 2. LCG(100M) ---
 state = 1
+sink = 0
 iters = 100_000_000
 t2 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 iters.times do
   state = (state * 1103515245 + 12345) % 2147483648
+  sink = (sink + state) % 2147483648
 end
 t3 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-puts "lcg(100m): #{((t3 - t2) * 1000).round(2)} ms (result=#{state})"
+puts "lcg(100m): #{((t3 - t2) * 1000).round(2)} ms (result=#{state}, sink=#{sink})"
 
 # --- 3. SIEVE(10M) ---
 limit = 10_000_000

@@ -6,9 +6,9 @@ fn main() {
     t0 := time.now()
     lim := os.args.len / 100
 
-    for _ in 0 .. 499 {
-        for _ in 0 .. 499 {
-            for _ in 0 .. 499 {
+    for _ in 0 .. 500 {
+        for _ in 0 .. 500 {
+            for _ in 0 .. 500 {
                 counter += 1 + (counter & lim)
             }
         }

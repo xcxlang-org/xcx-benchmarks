@@ -20,13 +20,15 @@ class MainSuite {
 
         // --- 2. LCG(100M) ---
         long state = 1L;
+        long sink = 0L;
         int iters = 100_000_000;
         sw.Restart();
         for (int i = 0; i < iters; i++) {
             state = (state * 1103515245L + 12345L) % 2147483648L;
+            sink = (sink + state) % 2147483648L;
         }
         sw.Stop();
-        Console.WriteLine($"lcg(100m): {sw.Elapsed.TotalMilliseconds:F2} ms (result={state})");
+        Console.WriteLine($"lcg(100m): {sw.Elapsed.TotalMilliseconds:F2} ms (result={state}, sink={sink})");
 
         // --- 3. SIEVE(10M) ---
         int limit = 10_000_000;

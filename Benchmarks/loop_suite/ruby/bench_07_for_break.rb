@@ -3,7 +3,7 @@ t0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
 1000.times do
   1000.times do
-    1000.times do |c|
+    (1..1000).each do |c|
       counter += 1
       break if c % 500 == 0
     end

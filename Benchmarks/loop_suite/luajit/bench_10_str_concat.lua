@@ -6,4 +6,4 @@ for i = 1, 100000 do
 end
 
 local t1 = os.clock()
-print(string.format("[10] Str Concat 100k: %.2f ms", (t1 - t0) * 1000))
+print(string.format("[10] Str Concat 100k: %.2f ms (len=%d)", (t1 - t0) * 1000, #s))

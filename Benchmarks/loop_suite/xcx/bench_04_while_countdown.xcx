@@ -3,18 +3,18 @@ i: counter = 0;
 i: a = 1000;
 i: t0 = perf.us();
 
-while (a > 0) do;
+while (a > 0) do
     i: b = 1000;
-    while (b > 0) do;
+    while (b > 0) do
         i: c = 1000;
-        while (c > 0) do;
+        while (c > 0) do
             counter = counter + 1;
             c = c - 1;
-        end;
+        end
         b = b - 1;
-    end;
+    end
     a = a - 1;
-end;
+end
 
 i: t1 = perf.us();
 f: ms = f(t1 - t0) / 1000.0;

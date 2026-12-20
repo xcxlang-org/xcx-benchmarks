@@ -19,7 +19,7 @@ int main() {
                 
     clock_gettime(CLOCK_MONOTONIC, &t1);
     double ms = (t1.tv_sec - t0.tv_sec) * 1000.0 + (t1.tv_nsec - t0.tv_nsec) / 1000000.0;
-    printf("[10] Str Concat 100k: %.2f ms\n", ms);
+    printf("[10] Str Concat 100k: %.2f ms (len=%zu)\n", ms, len);
     free(s);
     return 0;
 }

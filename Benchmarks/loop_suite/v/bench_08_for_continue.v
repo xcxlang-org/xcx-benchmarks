@@ -6,9 +6,9 @@ fn main() {
     t0 := time.now()
     lim := os.args.len / 100
 
-    for _ in 1 .. 1000 {
-        for _ in 1 .. 1000 {
-            for c in 1 .. 1000 {
+    for _ in 1 .. 1001 {
+        for _ in 1 .. 1001 {
+            for c in 1 .. 1001 {
                 if c % 2 == 0 {
                     continue
                 }

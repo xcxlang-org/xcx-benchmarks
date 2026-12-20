@@ -14,16 +14,19 @@ print(f"fib(30): {(t1 - t0) * 1000:.2f} ms (result={res_fib})")
 
 # --- 2. LCG(100M) ---
 state = 1
+sink = 0
 iters = 100_000_000
 t2 = time.perf_counter()
 for _ in range(iters):
     state = (state * 1103515245 + 12345) % 2147483648
+    sink = (sink + state) % 2147483648
 t3 = time.perf_counter()
-print(f"lcg(100m): {(t3 - t2) * 1000:.2f} ms (result={state})")
+print(f"lcg(100m): {(t3 - t2) * 1000:.2f} ms (result={state}, sink={sink})")
 
 # --- 3. SIEVE(10M) ---
 limit = 10_000_000
 sieve = [True] * (limit + 1)
+sieve[0] = sieve[1] = False
 t4 = time.perf_counter()
 for i in range(2, int(limit**0.5) + 1):
     if sieve[i]:

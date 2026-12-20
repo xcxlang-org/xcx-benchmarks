@@ -17,15 +17,17 @@ int main() {
     std::cout << "fib(30): " << time_fib.count() << " ms (result=" << res_fib << ")\n";
 
     // --- 2. LCG(100M) ---
-    long state = 1L;
+    long long state = 1LL;
+    long long sink = 0LL;
     int iters = 100000000;
     t0 = std::chrono::high_resolution_clock::now();
     for (int i = 0; i < iters; i++) {
-        state = (state * 1103515245L + 12345L) % 2147483648L;
+        state = (state * 1103515245LL + 12345LL) % 2147483648LL;
+        sink = (sink + state) % 2147483648LL;
     }
     t1 = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double, std::milli> time_lcg = t1 - t0;
-    std::cout << "lcg(100m): " << time_lcg.count() << " ms (result=" << state << ")\n";
+    std::cout << "lcg(100m): " << time_lcg.count() << " ms (result=" << state << ", sink=" << sink << ")\n";
 
     // --- 3. SIEVE(10M) ---
     int limit = 10000000;

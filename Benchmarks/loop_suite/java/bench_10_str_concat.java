@@ -6,6 +6,6 @@ public class bench_10_str_concat {
             s += "a";
         }
         long t1 = System.nanoTime();
-        System.out.printf("[10] Str Concat 100k: %.2f ms%n", (t1 - t0) / 1_000_000.0);
+        System.out.printf("[10] Str Concat 100k: %.2f ms (len=%d)%n", (t1 - t0) / 1_000_000.0, s.length());
     }
 }

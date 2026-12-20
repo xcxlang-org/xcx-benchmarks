@@ -1,10 +1,14 @@
+--- XCX main suite (benchmark suite v0.4.0) ---
+--- The LCG accumulates a per-iteration checksum (anti-DCE rule, ---
+--- METHODOLOGY.md section 1), as required for every language.    ---
+
 --- 1. FIB(30) ---
 func fib(i: n -> i) {
-    if (n <= 1) then;
+    if (n <= 1) then
         return n;
-    end;
+    end
     return fib(n - 1) + fib(n - 2);
-};
+}
 
 i: t0 = perf.us();
 i: res_fib = fib(30);
@@ -14,58 +18,60 @@ f: fib_ms = f(t1 - t0) / 1000.0;
 
 --- 2. LCG(100M) ---
 i: state = 1;
+i: sink = 0;
 i: iters = 100000000;
 i: t2 = perf.us();
-for i in 1 to iters do;
+for i in 1 to iters do
     state = (state * 1103515245 + 12345) % 2147483648;
-end;
+    sink = (sink + state) % 2147483648;
+end
 i: t3 = perf.us();
 f: lcg_ms = f(t3 - t2) / 1000.0;
->! "lcg(100m): " + s(lcg_ms) + " ms (result=" + s(state) + ")";
+>! "lcg(100m): " + s(lcg_ms) + " ms (result=" + s(state) + ", sink=" + s(sink) + ")";
 
 --- 3. SIEVE(10M) ---
 i: limit = 10000000;
 array:b: sieve;
 
-for i in 0 to limit do;
+for i in 0 to limit do
     sieve.push(true);
-end;
+end
 sieve.update(0, false);
 sieve.update(1, false);
 
 i: t4 = perf.us();
 i: p = 2;
-while (p * p <= limit) do;
-    if (sieve.get(p)) then;
-        for m in (p * p) to limit @step p do;
+while (p * p <= limit) do
+    if (sieve.get(p)) then
+        for m in (p * p) to limit @step p do
             sieve.update(m, false);
-        end;
-    end;
+        end
+    end
     p = p + 1;
-end;
+end
 
 i: prime_count = 0;
-for i in 2 to limit do;
-    if (sieve.get(i)) then;
+for i in 2 to limit do
+    if (sieve.get(i)) then
         prime_count = prime_count + 1;
-    end;
-end;
+    end
+end
 i: t5 = perf.us();
 f: sieve_ms = f(t5 - t4) / 1000.0;
 >! "sieve: " + s(sieve_ms) + " ms (primes=" + s(prime_count) + ")";
 
 --- 4. JSON (STDLIB) ---
-table: payload_tbl {
-    columns = [ id :: i, name :: s, active :: b ]
-    rows = [EMPTY]
-};
-
-for i in 0 to 999 do;
-    payload_tbl.add(i, "User_" + s(i), true);
-end;
+s: payload = "[";
+for i in 0 to 999 do
+    payload = payload + "{\"id\":" + s(i) + ",\"name\":\"User_" + s(i) + "\",\"active\":true,\"tags\":[\"a\",\"b\"]}";
+    if (i < 999) then
+        payload = payload + ",";
+    end
+end
+payload = payload + "]";
 
 i: t6 = perf.us();
-json: data = payload_tbl.toJson();
+json: data = json.parse(payload);
 json: item = data.get(499);
 s: extracted_name;
 item.bind("name", extracted_name);

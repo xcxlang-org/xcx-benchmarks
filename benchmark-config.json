@@ -1,0 +1,587 @@
+{
+  "schema_version": 1,
+  "bench_version": "0.6.0",
+  "suite_order": [
+    "main",
+    "loop",
+    "func_arith"
+  ],
+  "json_penalty_multiplier": 1.5,
+  "languages": {
+    "python": {
+      "cat": "int",
+      "ext": "py",
+      "run": [
+        "python",
+        "{bf}.py"
+      ],
+      "json_stdlib": true
+    },
+    "php": {
+      "cat": "int",
+      "ext": "php",
+      "run": [
+        "php",
+        "-d",
+        "memory_limit=2048M",
+        "{bf}.php"
+      ],
+      "json_stdlib": true
+    },
+    "ruby": {
+      "cat": "int",
+      "ext": "rb",
+      "run": [
+        "ruby",
+        "{bf}.rb"
+      ],
+      "json_stdlib": true
+    },
+    "lua": {
+      "cat": "int",
+      "ext": "lua",
+      "run": [
+        "lua",
+        "{bf}.lua"
+      ],
+      "json_stdlib": false
+    },
+    "luajit": {
+      "cat": "jit",
+      "ext": "lua",
+      "run": [
+        "luajit",
+        "{bf}.lua"
+      ],
+      "json_stdlib": false
+    },
+    "perl": {
+      "cat": "int",
+      "ext": "pl",
+      "run": [
+        "perl",
+        "{bf}.pl"
+      ],
+      "json_stdlib": true
+    },
+    "R": {
+      "cat": "int",
+      "ext": "r",
+      "run": [
+        "Rscript",
+        "{bf}.r"
+      ],
+      "json_stdlib": false
+    },
+    "xcx": {
+      "cat": "jit",
+      "ext": "xcx",
+      "run": [
+        "xcx",
+        "{bf}.xcx"
+      ],
+      "json_stdlib": true
+    },
+    "pypy": {
+      "cat": "jit",
+      "ext": "py",
+      "run": [
+        "pypy",
+        "{bf}.py"
+      ],
+      "json_stdlib": true
+    },
+    "java": {
+      "cat": "jit",
+      "ext": "java",
+      "run": [
+        "java",
+        "-cp",
+        ".",
+        "{cls}"
+      ],
+      "json_stdlib": false
+    },
+    "csharp": {
+      "cat": "jit",
+      "ext": "cs",
+      "run": [
+        "@csharp"
+      ],
+      "json_stdlib": true
+    },
+    "node": {
+      "cat": "jit",
+      "ext": "js",
+      "run": [
+        "node",
+        "{bf}.js"
+      ],
+      "json_stdlib": true
+    },
+    "bun": {
+      "cat": "jit",
+      "ext": "js",
+      "run": [
+        "bun",
+        "run",
+        "{bf}.js"
+      ],
+      "json_stdlib": true
+    },
+    "deno": {
+      "cat": "jit",
+      "ext": "js",
+      "run": [
+        "deno",
+        "run",
+        "--allow-all",
+        "{bf}.js"
+      ],
+      "json_stdlib": true
+    },
+    "erlang": {
+      "cat": "jit",
+      "ext": "erl",
+      "run": [
+        "erl",
+        "-noshell",
+        "-s",
+        "{module}",
+        "main",
+        "-s",
+        "init",
+        "stop"
+      ],
+      "json_stdlib": true
+    },
+    "julia": {
+      "cat": "jit",
+      "ext": "jl",
+      "run": [
+        "julia",
+        "{bf}.jl"
+      ],
+      "json_stdlib": false
+    },
+    "gleam": {
+      "cat": "jit",
+      "ext": "gleam",
+      "run": [
+        "gleam",
+        "run",
+        "-m",
+        "{module}"
+      ],
+      "json_stdlib": false
+    },
+    "c": {
+      "cat": "aot",
+      "ext": "c",
+      "run": [
+        "@exe"
+      ],
+      "json_stdlib": false
+    },
+    "cpp": {
+      "cat": "aot",
+      "ext": "cpp",
+      "run": [
+        "@exe"
+      ],
+      "json_stdlib": false
+    },
+    "rust": {
+      "cat": "aot",
+      "ext": "rs",
+      "run": [
+        "@exe"
+      ],
+      "json_stdlib": false
+    },
+    "go": {
+      "cat": "aot",
+      "ext": "go",
+      "run": [
+        "@exe"
+      ],
+      "json_stdlib": true
+    },
+    "zig": {
+      "cat": "aot",
+      "ext": "zig",
+      "run": [
+        "@exe"
+      ],
+      "json_stdlib": true
+    },
+    "v": {
+      "cat": "aot",
+      "ext": "v",
+      "run": [
+        "@exe"
+      ],
+      "json_stdlib": true
+    },
+    "nim": {
+      "cat": "aot",
+      "ext": "nim",
+      "run": [
+        "@exe"
+      ],
+      "json_stdlib": true
+    },
+    "crystal": {
+      "cat": "aot",
+      "ext": "cr",
+      "run": [
+        "@exe"
+      ],
+      "json_stdlib": true
+    },
+    "dart": {
+      "cat": "aot",
+      "ext": "dart",
+      "run": [
+        "@exe"
+      ],
+      "json_stdlib": true
+    },
+    "xcx-no-jit": {
+      "cat": "jit",
+      "ext": "xcx",
+      "run": [
+        "xcx",
+        "--no-jit",
+        "{bf}.xcx"
+      ],
+      "optional": true,
+      "json_stdlib": true
+    }
+  },
+  "suites": {
+    "main": {
+      "dir": "main_suite",
+      "bench_files": [
+        "main"
+      ],
+      "timeout": 90,
+      "runs": {
+        "int": [
+          20,
+          0
+        ],
+        "jit": [
+          90,
+          20
+        ],
+        "aot": [
+          30,
+          0
+        ]
+      },
+      "lang_runs": {
+        "erlang": [
+          2,
+          0
+        ],
+        "gleam": [
+          2,
+          0
+        ],
+        "xcx-no-jit": [
+          15,
+          5
+        ]
+      },
+      "java_class": {
+        "main": "Main"
+      },
+      "erlang_module": {
+        "main": "main_suite"
+      },
+      "gleam_module": {
+        "main": "main"
+      },
+      "csharp_mode": "single",
+      "csharp_csproj": "main.csproj",
+      "json_penalty": true,
+      "kind": "main"
+    },
+    "loop": {
+      "dir": "loop_suite",
+      "bench_files": [
+        "bench_01_for_nested",
+        "bench_02_for_step",
+        "bench_03_while",
+        "bench_04_while_countdown",
+        "bench_05_for_array",
+        "bench_06_for_set",
+        "bench_07_for_break",
+        "bench_08_for_continue",
+        "bench_09_for_arith",
+        "bench_10_str_concat"
+      ],
+      "timeout": 180,
+      "runs": {
+        "int": [
+          5,
+          0
+        ],
+        "jit": [
+          30,
+          10
+        ],
+        "aot": [
+          15,
+          0
+        ]
+      },
+      "lang_runs": {
+        "gleam": [
+          2,
+          0
+        ],
+        "xcx-no-jit": [
+          15,
+          5
+        ]
+      },
+      "java_class": {},
+      "erlang_module": {},
+      "gleam_module": {},
+      "csharp_mode": "per_bf",
+      "csharp_csproj": "loop.csproj",
+      "kind": "loop"
+    },
+    "func_arith": {
+      "dir": "func_arith",
+      "bench_files": [
+        "main"
+      ],
+      "timeout": 90,
+      "runs": {
+        "int": [
+          20,
+          0
+        ],
+        "jit": [
+          90,
+          20
+        ],
+        "aot": [
+          90,
+          0
+        ]
+      },
+      "lang_runs": {
+        "xcx-no-jit": [
+          15,
+          5
+        ]
+      },
+      "java_class": {
+        "main": "FuncArith"
+      },
+      "erlang_module": {
+        "main": "func_arith"
+      },
+      "gleam_module": {
+        "main": "main"
+      },
+      "csharp_mode": "single",
+      "csharp_csproj": "main.csproj",
+      "kind": "func"
+    }
+  },
+  "compilers": {
+    "c": [
+      "gcc",
+      "-O3",
+      "{src}",
+      "-o",
+      "{out}"
+    ],
+    "cpp": [
+      "g++",
+      "-O3",
+      "{src}",
+      "-o",
+      "{out}"
+    ],
+    "rust": [
+      "rustc",
+      "-C",
+      "opt-level=3",
+      "{src}",
+      "-o",
+      "{out}"
+    ],
+    "go": [
+      "go",
+      "build",
+      "-o",
+      "{out}",
+      "{src}"
+    ],
+    "nim": [
+      "nim",
+      "c",
+      "-d:release",
+      "--opt:speed",
+      "--out:{out}",
+      "{src}"
+    ],
+    "v": [
+      "v",
+      "-prod",
+      "-o",
+      "{out}",
+      "{src}"
+    ],
+    "crystal": [
+      "crystal",
+      "build",
+      "--release",
+      "{src}",
+      "-o",
+      "{out}"
+    ],
+    "zig": [
+      "zig",
+      "build-exe",
+      "-O",
+      "ReleaseFast",
+      "-femit-bin={out}",
+      "{src}"
+    ],
+    "dart": [
+      "dart",
+      "compile",
+      "exe",
+      "{src}",
+      "-o",
+      "{out}"
+    ],
+    "java": [
+      "javac",
+      "{src}"
+    ],
+    "erlang": [
+      "erlc",
+      "{src}"
+    ]
+  },
+  "compile_overrides": {
+    "main_suite": {
+      "c": [
+        "gcc",
+        "-O3",
+        "-static",
+        "{src}",
+        "-o",
+        "{out}"
+      ],
+      "cpp": [
+        "g++",
+        "-O3",
+        "-static",
+        "{src}",
+        "-o",
+        "{out}"
+      ]
+    },
+    "loop_suite": {
+      "zig": [
+        "zig",
+        "build-exe",
+        "-lc",
+        "-O",
+        "ReleaseFast",
+        "-femit-bin={out}",
+        "{src}"
+      ]
+    },
+    "func_arith": {
+      "zig": [
+        "zig",
+        "build-exe",
+        "-lc",
+        "-O",
+        "ReleaseFast",
+        "-femit-bin={out}",
+        "{src}"
+      ]
+    }
+  },
+  "version_args": {
+    "java": [
+      "-version"
+    ],
+    "javac": [
+      "-version"
+    ],
+    "lua": [
+      "-v"
+    ],
+    "luajit": [
+      "-v"
+    ],
+    "erl": [
+      "-noshell",
+      "-eval",
+      "io:format(\"~s~n\", [erlang:system_info(otp_release)]), halt()."
+    ],
+    "zig": [
+      "version"
+    ],
+    "go": [
+      "version"
+    ],
+    "v": [
+      "version"
+    ]
+  },
+  "tool_aliases": {
+    "gcc": [
+      "gcc",
+      "clang"
+    ],
+    "g++": [
+      "g++",
+      "clang++"
+    ],
+    "python": [
+      "python3",
+      "python"
+    ],
+    "pypy": [
+      "pypy3",
+      "pypy"
+    ],
+    "lua": [
+      "lua",
+      "lua5.4",
+      "lua5.3",
+      "lua5.1"
+    ]
+  },
+  "tool_overrides": {
+    "gcc": "CC",
+    "g++": "CXX",
+    "python": "PYTHON_EXE",
+    "pypy": "PYPY_EXE"
+  },
+  "loop_short": {
+    "bench_01_for_nested": "NESTED",
+    "bench_02_for_step": "STEP",
+    "bench_03_while": "WHILE",
+    "bench_04_while_countdown": "WHILE_CD",
+    "bench_05_for_array": "ARRAY",
+    "bench_06_for_set": "SET",
+    "bench_07_for_break": "BREAK",
+    "bench_08_for_continue": "CONTINUE",
+    "bench_09_for_arith": "ARITH",
+    "bench_10_str_concat": "CONCAT"
+  }
+}

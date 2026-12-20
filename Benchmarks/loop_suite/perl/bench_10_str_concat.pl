@@ -10,4 +10,4 @@ for my $i (1..100000) {
 }
 
 my $t1 = clock_gettime(CLOCK_MONOTONIC);
-printf("[10] Str Concat 100k: %.2f ms\n", ($t1 - $t0) * 1000);
+printf("[10] Str Concat 100k: %.2f ms (len=%d)\n", ($t1 - $t0) * 1000, length($s));
